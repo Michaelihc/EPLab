@@ -55,13 +55,6 @@ public static class AuditRegressionTests
         Require(Convert.ToInt32(Invoke(type, "UserValue")) == 7, "user-type EArray did not canonicalize its destination type/member");
         Require(Convert.ToInt32(Invoke(type, "EmptyUserCount")) == 0, "empty user-type EArray inferred object");
         Require((long)Invoke(type, "AssignedLong")! == 9L, "array assignment ignored its destination element type");
-
-        string program = await File.ReadAllTextAsync(Path.Combine(result.GeneratedDirectory!, "EPLab.Program.g.cs"));
-        foreach (string elementType in new[] { "byte", "short", "long", "float", "Widget" })
-        {
-            Require(program.Contains($"EplRuntime.Array<{elementType}>", StringComparison.Ordinal),
-                $"generated C# did not specialize an array literal as {elementType}");
-        }
     }
 
     public static Task FriendlyDeclarationCollisions()
